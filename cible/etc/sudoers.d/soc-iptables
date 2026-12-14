@@ -1,0 +1,11 @@
+# /etc/sudoers.d/soc-iptables - machine "cible"
+#
+# RECONSTITUTION : ce fichier n'a pas ete copie octet pour octet depuis la machine
+# "cible". Il reconstitue la regle necessaire pour que le script
+# splunk/opt/soc/responder.py puisse executer, sans mot de passe, la commande
+# "sudo iptables ..." via une connexion SSH non interactive (cle dediee, utilisateur
+# "soc"). Avant depot final, verifier son contenu exact avec :
+#   sudo cat /etc/sudoers.d/soc-iptables
+# sur la machine "cible", et visudo -c pour valider la syntaxe avant toute modification.
+
+soc ALL=(root) NOPASSWD: /sbin/iptables, /usr/sbin/iptables

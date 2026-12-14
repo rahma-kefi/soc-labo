@@ -1,0 +1,25 @@
+# jail.local - machine "cible" (192.168.10.20 / 192.168.20.20)
+#
+# Couche de reponse locale : fail2ban surveille les echecs d'authentification SSH dans
+# /var/log/auth.log et bannit directement la source via iptables, independamment de la
+# chaine Splunk/Wazuh. Fonctionne meme si la couche centrale (voir splunk/opt/soc/responder.py)
+# est indisponible. Confirme fonctionnel par "fail2ban-client status sshd" (voir rapport,
+# section "Reponse active").
+#
+# Le jail [vsftpd] protege le service FTP (vsftpd, voir cible/etc/vsftpd.conf) : il est
+# active et confirme fonctionnel (fail2ban-client status vsftpd -> Total banned >= 1,
+# voir rapport section 7, scenario S6).
+
+[DEFAULT]
+bantime  = 600
+findtime = 300
+maxretry = 3
+
+[sshd]
+enabled = true
+port    = 22
+
+[vsftpd]
+enabled = true
+port    = 21
+logpath = /var/log/vsftpd.log

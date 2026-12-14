@@ -1,0 +1,19 @@
+# Service systemd de la sonde NIDS (sonde-nids)
+# Met l'interface de capture ens37 (VMnet2, sans adresse IP) en mode promiscuous
+# et desactive les optimisations reseau (GRO/LRO/TSO/GSO) qui fragmentent les paquets
+# avant que Suricata/Zeek ne les recoivent, ce qui fausserait la capture.
+# Installation : copier dans /etc/systemd/system/, puis
+#   systemctl daemon-reload && systemctl enable --now sonde-promisc.service
+
+[Unit]
+Description=Promiscuous et offloading pour la capture
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/ip link set ens37 promisc on
+ExecStart=-/usr/sbin/ethtool -K ens37 gro off lro off tso off gso off
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,16 @@
+<!--
+  Extrait de /var/ossec/etc/ossec.conf (agent sur la machine "cible") - PAS le fichier
+  complet (qui contient aussi la configuration par defaut du rootcheck, des logs
+  collectes, etc., non modifiee). Seul le bloc <syscheck> ajoute est reproduit ici :
+  surveillance d'integrite (FIM) des fichiers sensibles qui ont permis de detecter S4
+  (creation de compte, modification de /etc/passwd et /etc/hosts).
+
+  Frequence reduite (300 s) par rapport a la valeur par defaut pour accelerer la
+  detection dans un contexte de laboratoire / demonstration.
+-->
+<ossec_config>
+  <syscheck>
+    <frequency>300</frequency>
+    <directories check_all="yes" realtime="yes">/etc/passwd,/etc/shadow,/etc/shadow-,/etc/hosts,/etc/subuid,/etc/subuid-,/etc/subgid,/etc/subgid-,/etc/gshadow,/etc/gshadow-</directories>
+  </syscheck>
+</ossec_config>

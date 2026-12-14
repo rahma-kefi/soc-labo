@@ -1,0 +1,29 @@
+<!--
+  Regles locales Wazuh (wazuh-manager) - /var/ossec/etc/rules/local_rules.xml
+  Rechargees avec : systemctl restart wazuh-manager
+
+  Regle 100001 (niveau 12) : /etc/passwd modifie (fille de la regle 550, integrite de
+    fichier). Detecte l'alteration post-compromission (S4).
+  Regle 100002 (niveau 10) : log Apache contenant "sqlmap" ou "nikto" (fille de la
+    regle 31100, erreurs web). Detecte l'attaque web (S3).
+  Regle 100003 (niveau 8) : connexion SSH reussie du compte "victime" (fille de la
+    regle 5715, authentification reussie). Preuve de l'usage du mot de passe trouve
+    par force brute (S2 -> S4).
+-->
+<group name="local,lab,">
+  <rule id="100001" level="12">
+    <if_sid>550</if_sid>
+    <field name="file">^/etc/passwd$</field>
+    <description>LAB: /etc/passwd modifie</description>
+  </rule>
+  <rule id="100002" level="10">
+    <if_sid>31100</if_sid>
+    <regex type="pcre2">(?i)sqlmap|nikto</regex>
+    <description>LAB: outil d'attaque web dans les logs Apache</description>
+  </rule>
+  <rule id="100003" level="8">
+    <if_sid>5715</if_sid>
+    <user>victime</user>
+    <description>LAB: connexion SSH reussie du compte victime</description>
+  </rule>
+</group>

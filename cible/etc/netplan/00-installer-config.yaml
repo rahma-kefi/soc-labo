@@ -1,0 +1,12 @@
+# Configuration reseau de la machine "cible" (Ubuntu, 192.168.10.20 / 192.168.20.20)
+# ens33 : adaptateur herite du clonage (DHCP, non utilise activement)
+# ens37 : VMnet2 - reseau d'attaque/capture, adresse fixe 192.168.10.20
+# ens38 : VMnet3 - reseau de management, adresse fixe 192.168.20.20
+#
+# Remarque (voir rapport, section Difficultes) : apres clonage d'une VM, "netplan apply"
+# peut echouer ("Cannot find unique matching interface for ens33") car l'ancien fichier
+# fixe l'adresse MAC de la machine d'origine, absente du clone. Solution : ecrire ce
+# fichier sur une seule ligne par bloc avant de le coller dans la console VMware (le
+# copier-coller y supprime les espaces de debut de ligne), ou travailler en SSH.
+
+network: {version: 2, ethernets: {ens33: {dhcp4: true}, ens37: {addresses: [192.168.10.20/24]}, ens38: {addresses: [192.168.20.20/24]}}}

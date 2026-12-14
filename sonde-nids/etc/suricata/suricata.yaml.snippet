@@ -1,0 +1,18 @@
+# Extrait de /etc/suricata/suricata.yaml (sonde-nids) - PAS le fichier complet.
+# Seule la section modifiee par rapport a l'installation par defaut est reproduite ici :
+# l'ajout de local.rules a la liste des fichiers de regles charges par Suricata.
+# (Le fichier suricata.yaml complet fait plusieurs centaines de lignes de valeurs par
+#  defaut non modifiees ; il n'est pas reproduit pour eviter un dossier inutilement
+#  volumineux. Les autres parametres - interface de capture, HOME_NET, eve-log vers
+#  /var/log/suricata/eve.json - sont ceux par defaut de l'installation sur ens37.)
+
+vars:
+  address-groups:
+    HOME_NET: "[192.168.10.0/24]"
+
+af-packet:
+  - interface: ens37
+
+rule-files:
+  - suricata.rules          # regles communautaires (Emerging Threats), via suricata-update
+  - local.rules              # regles du laboratoire, voir local.rules dans ce dossier

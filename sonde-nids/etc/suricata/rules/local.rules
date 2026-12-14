@@ -1,0 +1,28 @@
+# Regles locales Suricata (sonde-nids) - /etc/suricata/rules/local.rules
+# Ajoutees a rule-files dans /etc/suricata/suricata.yaml (voir suricata.yaml.snippet
+# dans ce meme dossier), puis chargees par "suricata-update" + reload.
+#
+# Remarque (voir rapport, section Difficultes) : suricata-update ecrase/ne fusionne pas
+# ce fichier automatiquement avec les regles communautaires ; il faut l'ajouter
+# explicitement a la liste rule-files de suricata.yaml pour qu'il soit pris en compte.
+#
+# sid 1000001 : ping ICMP de Kali vers la cible (bruit de reference / sanity check)
+# sid 1000002 : balayage de ports SYN - plus de 20 SYN de la meme source en 5 s (S1, S5)
+# sid 1000003 : injection SQL - mot-cle "union" et "select" dans l'URI HTTP (S3, sqlmap)
+# sid 1000004 : user-agent HTTP contenant "sqlmap" (S3)
+# sid 1000005 : user-agent HTTP contenant "nikto" (S3)
+# sid 1000006 : rafale de connexions SSH - plus de 8 SYN vers le port 22 en 30 s (S2)
+# sid 1000007 : flood SYN sur le port 80 - plus de 100 SYN vers une meme cible en 2 s (S5)
+# sid 1000008 : rafale de connexions FTP - plus de 8 SYN vers le port 21 en 30 s (S6,
+#   ajoutee avec le service vsftpd). Contrairement a la regle SSH (1000006), celle-ci se
+#   declenche en pratique malgre le bannissement fail2ban local, grace au parallelisme
+#   de hydra (4 taches, voir rapport section "Difficultes").
+
+alert icmp 192.168.10.10 any -> 192.168.10.20 any (msg:"LAB Ping Kali vers cible"; itype:8; sid:1000001; rev:1;)
+alert tcp any any -> $HOME_NET any (msg:"LAB Balayage de ports SYN"; flags:S; detection_filter:track by_src, count 20, seconds 5; sid:1000002; rev:1;)
+alert http any any -> $HOME_NET any (msg:"LAB Injection SQL UNION SELECT"; flow:established,to_server; http.uri; content:"union"; nocase; content:"select"; nocase; distance:0; sid:1000003; rev:1;)
+alert http any any -> $HOME_NET any (msg:"LAB User-Agent sqlmap"; flow:established,to_server; http.user_agent; content:"sqlmap"; nocase; sid:1000004; rev:1;)
+alert http any any -> $HOME_NET any (msg:"LAB User-Agent Nikto"; flow:established,to_server; http.user_agent; content:"nikto"; nocase; sid:1000005; rev:1;)
+alert tcp any any -> $HOME_NET 22 (msg:"LAB Rafale de connexions SSH"; flags:S; detection_filter:track by_src, count 8, seconds 30; sid:1000006; rev:1;)
+alert tcp any any -> $HOME_NET 80 (msg:"LAB Flood SYN sur HTTP"; flags:S; detection_filter:track by_dst, count 100, seconds 2; sid:1000007; rev:1;)
+alert tcp any any -> $HOME_NET 21 (msg:"LAB Rafale de connexions FTP"; flags:S; detection_filter:track by_src, count 8, seconds 30; sid:1000008; rev:1;)

@@ -1,0 +1,30 @@
+# Extrait de /etc/vsftpd.conf - machine "cible"
+#
+# Ce n'est PAS le fichier complet (qui contient plusieurs dizaines de lignes commentees
+# fournies par le paquet Debian/Ubuntu par defaut, non modifiees). Seules les directives
+# effectivement changees ou ajoutees pour ce laboratoire sont reproduites ici.
+#
+# Compte utilise : "victime" (le meme que pour SSH, meme mot de passe), pas de compte
+# FTP dedie cree.
+#
+# allow_writeable_chroot=YES : vsftpd refuse par defaut de demarrer une session si le
+# repertoire racine du chroot (le home de l'utilisateur local) est inscriptible par cet
+# utilisateur ("500 OOPS: vsftpd: refusing to run with writable root inside chroot()"),
+# par securite contre une evasion de chroot. Desactive ici car acceptable dans ce
+# laboratoire isole (voir rapport, section "Difficultes rencontrees").
+#
+# pasv_address=192.168.10.20 : vsftpd doit annoncer l'adresse VMnet2 (celle que Kali
+# utilise) pour le mode passif, et non une adresse choisie automatiquement sur une autre
+# interface (cible est multi-interfaces : VMnet2 + VMnet3).
+
+anonymous_enable=NO
+local_enable=YES
+write_enable=YES
+chroot_local_user=YES
+allow_writeable_chroot=YES
+xferlog_enable=YES
+vsftpd_log_file=/var/log/vsftpd.log
+pasv_enable=YES
+pasv_min_port=40000
+pasv_max_port=40100
+pasv_address=192.168.10.20
