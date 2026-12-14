@@ -1,13 +1,8 @@
 # Dossier de configuration - SOC de laboratoire (lot L2)
 
-Projet "Mise en place d'un SOC de laboratoire" - module Cybersecurite, 3 INFO,
-ENICarthage, 2026/2027. Equipe : Rahma KEFI, Wiem Tamboura, Ahmed Yassin Laabidi.
 
 Ce dossier regroupe, commentes, les fichiers de configuration reels des 5 machines du
-laboratoire. Il complete le rapport technique (L1) : le rapport explique le
-raisonnement et les resultats, ce dossier donne la matiere brute pour reconstruire
-l'installation. Se referer au rapport pour la description complete de l'architecture,
-des scenarios d'attaque (lot 6) et des resultats observes.
+laboratoire. 
 
 ## Architecture et adressage
 
